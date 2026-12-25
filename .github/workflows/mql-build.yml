@@ -70,7 +70,7 @@ jobs:
   compile:
     name: Compile (MetaEditor)
     needs: scan
-    runs-on: [self-hosted, Windows, mql]
+    runs-on: [self-hosted, Windows, mql-mini2]
     timeout-minutes: 45
     defaults:
       run:
