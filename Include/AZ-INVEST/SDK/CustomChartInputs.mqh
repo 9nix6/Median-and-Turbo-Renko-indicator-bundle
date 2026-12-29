@@ -19,6 +19,9 @@
       input ENUM_BOOL                  InpForceFasterRefresh = false;               // Force faster chart refresh
       input ENUM_BOOL                  InpForBacktester = false;                    // Create chart for backtesting only
       input ENUM_BOOL                  InpShowTradeLevels = false;                  // Show trade levels on chart
+   #ifdef WRITE_TICK_HISTORY_SETTING
+      input ENUM_BOOL                  InpWriteTickHistory = false;                 // Write tick history for tick-based tools (testing)
+   #endif
    
    #endif // end of USE_CUSTOM_SYMBOL
       

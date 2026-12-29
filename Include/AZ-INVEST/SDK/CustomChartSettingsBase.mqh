@@ -236,6 +236,9 @@ void CCustomChartSettingsBase::Set(void)
       customSymbolSettings.ForBacktesting = InpForBacktester;
       customSymbolSettings.ForceFasterRefresh = InpForceFasterRefresh;
       customSymbolSettings.ShowTradeLevels = InpShowTradeLevels;
+   #ifdef WRITE_TICK_HISTORY_SETTING
+      customSymbolSettings.WriteTickHistory = InpWriteTickHistory;
+   #endif
    #else
           
       //chartIndicatorSettings.MA1on = MA1on;

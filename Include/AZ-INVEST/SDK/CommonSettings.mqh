@@ -255,6 +255,9 @@ struct CUSTOM_SYMBOL_SETTINGS
    bool              ForBacktesting;
    bool              ForceFasterRefresh;
    bool              ShowTradeLevels;
+#ifdef WRITE_TICK_HISTORY_SETTING
+   bool              WriteTickHistory;    // opt-in synthetic tick history
+#endif
 };
 
 //
