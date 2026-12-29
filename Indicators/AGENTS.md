@@ -54,7 +54,7 @@ file. There is no template or codegen step.
 
 A few pull in extra vendored helpers rather than only the shim:
 `../Include/smoothalgorithms.mqh` (ColorHMA, GMMA, HA_Smoothed, KeltnerChannel, T3),
-`../Include/IncOnRingBuffer/` (ADX Cross Alerts, DidiIndex, HalfTrend, Ozymandias,
+`../Include/IncOnRingBuffer/` (ADX_Cross_Alerts, DidiIndex, HalfTrend, Ozymandias,
 SuperTrend), `../Include/AZ-INVEST/SDK/RSI.mqh` (TDI),
 `../Include/AZ-INVEST/SDK/IndicatorAccess.mqh` (HalfTrend),
 `../Include/Double.mqh` + `HistoryHandler.mqh` (TradeHistory).
@@ -89,8 +89,7 @@ wrong path gets "cannot load indicator" even though the file is installed.
 - Every source here is UTF-8 with a BOM, so plain `grep` works. Several carry non-ASCII that the
   BOM protects (Cyrillic comments in `ATP.mq5`, `©` in various copyright headers) — if MetaEditor
   re-saves one as UTF-16, CI fails; convert it back rather than committing it.
-- Two filenames contain spaces (`ADX Cross Alerts.mq5`,
-  `Ozymandias System Alert MT5 Indicator.mq5`) and one contains parentheses
+- One filename contains spaces (`Ozymandias System Alert MT5 Indicator.mq5`) and one contains parentheses
   (`CCI(alternative).mq5`) — quote paths in any script.
 - No binaries are committed here; `.ex5` is gitignored. CI compiles every `.mq5` in this folder and
   attaches the results to a release, so a release archive's binaries always match its sources.
