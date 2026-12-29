@@ -11,7 +11,11 @@
          #define CUSTOM_CHART_NAME "P-RENKO Ultimate" 
       #endif
    #else
-      #define CUSTOM_CHART_NAME "Ultimate Renko"
+      #ifdef UNICORN_REBRAND
+         #define CUSTOM_CHART_NAME "UNICORNRENKOS"
+      #else
+         #define CUSTOM_CHART_NAME "Ultimate Renko"
+      #endif
    #endif 
 #endif
 

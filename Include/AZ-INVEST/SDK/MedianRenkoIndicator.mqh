@@ -5,6 +5,7 @@
 input bool UseOnRenkoChart = true; // Use this indicator on Renko chart handle
 
 //#define DEVELOPER_VERSION
+#include <AZ-INVEST/ChartOwnership.mqh>  // never act on a chart this instance does not own
 #include <AZ-INVEST/SDK/MedianRenko.mqh>
 
 class MedianRenkoIndicator
@@ -194,7 +195,7 @@ bool MedianRenkoIndicator::OnCalculate(const int _rates_total,const int _prev_ca
       GetOLHC(0,_rates_total);
       this.prev_calculated = 0;
       firstRun = true; 
-      ChartSetSymbolPeriod(ChartID(), _Symbol, _Period); // try to force reload
+      ReloadChartIfOwn(ChartID(), _Symbol, _Period); // try to force reload
       return false;
    }                                      
 
