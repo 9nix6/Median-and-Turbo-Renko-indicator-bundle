@@ -1,5 +1,6 @@
 ﻿//#define DEVELOPER_VERSION
 //#define DISPLAY_DEBUG_MSG
+//#define WRITE_TICK_HISTORY_SETTING // adds the WriteTickHistory field and input; changes the settings file layout, so define it only for an indicator build that writes it
 #define MQL5_MARKET_VERSION
 
 //#define P_RENKO_BR_PRO
