@@ -83,7 +83,7 @@ release archive for each edition already has the line set to match.
 
 Editions for the sibling products — Range Bars, Tick Chart, Volume Chart, Seconds Chart, Line
 Break — are selected by the remaining `#define`s in the same file, but their headers ship with
-those products and are not included here.
+those products and are not included here. See [Related SDKs](#related-sdks) for the repositories that carry the Range Bars, Tick Chart and Seconds Chart headers.
 
 ## Repository layout
 
@@ -165,6 +165,16 @@ So: compile locally with MetaEditor, or download a release if you would rather n
 
 Both MT5 editions are the same engine and both work with this SDK — they differ only in the
 indicator name, which is what [Selecting your edition](#selecting-your-edition) is about.
+
+## Related SDKs
+
+The same SDK is published for each custom chart type. The shared headers and the 64 ported indicators are maintained here and the other repositories listed here take them from this one.
+
+| Repository | Chart type |
+|---|---|
+| [X Tick & Volume Bar Chart SDK](https://github.com/9nix6/X-Tick-Chart) | Tick and volume bar charts. |
+| [Range Bars Charting SDK](https://github.com/9nix6/Range-Bars-Charting) | Range bar charts. |
+| [Seconds Timeframe Chart SDK](https://github.com/9nix6/Seconds-timeframe-chart) | Seconds timeframe charts. |
 
 ## License
 
