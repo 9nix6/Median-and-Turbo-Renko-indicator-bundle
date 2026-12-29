@@ -61,6 +61,11 @@ jobs:
       - name: Every #include resolves
         run: python3 tools/check_includes.py
 
+      # The private engine, licensing and Trade Panel code sits in the same include tree: only files on
+      # tools/public-paths.txt may be committed here (indicators#31).
+      - name: Only public files
+        run: python3 tools/check_public_paths.py
+
       - name: Tool tests
         run: python3 -m unittest discover -s tools/tests -t .
 
