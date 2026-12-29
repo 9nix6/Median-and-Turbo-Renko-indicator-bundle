@@ -231,9 +231,9 @@ int MedianRenko::Init()
                                        s.barSize,
                                        s.barSizeCalcMode,
                                        s.predefinedSettings,
-                                       s.pOpen,
-                                       s.pReversalShadow,
-                                       s.pReversal,
+                                       (int)MathRound(s.pOpen * 100),           // the settings hold fractions, the inputs are whole %
+                                       (int)MathRound(s.pReversalShadow * 100),
+                                       (int)MathRound(s.pReversal * 100),
                                        s.showWicks,
                                        s.showNumberOfDays,
                                        s.showFromDate,

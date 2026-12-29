@@ -192,7 +192,7 @@ void CRenkoCustomChartSettigns::SetCustomChartSettings()
    settings.predefinedSettings = InpPredefinedSetting;
    settings.pOpen = MathAbs(InpOpen * 0.01);                            // value as percentage
    settings.pReversal = MathAbs(InpRev * 0.01);                         // value as percentage
-   settings.pReversalShadow = fmax(0.01, MathAbs(InpRevShadow * 0.01)); // value as percentage   
+   settings.pReversalShadow = MathAbs(InpRevShadow * 0.01);             // value as percentage   
    settings.showWicks = InpShowWicks;
    settings.atrTimeFrame = InpAtrTimeFrame;
    settings.atrPeriod = InpAtrPeriod;
