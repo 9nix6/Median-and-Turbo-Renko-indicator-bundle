@@ -1,0 +1,39 @@
+# Files this public repository may contain. tools/check_public_paths.py fails CI for a tracked file that matches none
+# of these, so a header from the private engine, licensing or Trade Panel code cannot arrive here unnoticed
+# (indicators#31). Patterns use shell wildcards; '**' matches across folders. Adding a public SDK header is a
+# deliberate edit of THIS file, in the same pull request as the header.
+
+README.md
+LICENSE
+AGENTS.md
+.gitignore
+.github/**
+tools/**
+Experts/**
+Indicators/**
+
+Include/AGENTS.md
+Include/Double.mqh
+Include/smoothalgorithms.mqh
+Include/IncOnRingBuffer/*
+Include/AZ-INVEST/CustomBarConfig.mqh
+Include/AZ-INVEST/ChartOwnership.mqh
+
+Include/AZ-INVEST/SDK/CommonSettings.mqh
+Include/AZ-INVEST/SDK/CustomChartInputs.mqh
+Include/AZ-INVEST/SDK/CustomChartInputsBR.mqh
+Include/AZ-INVEST/SDK/CustomChartSettingsBase.mqh
+Include/AZ-INVEST/SDK/Filters.mqh
+Include/AZ-INVEST/SDK/HistoryHandler.mqh
+Include/AZ-INVEST/SDK/ICustomChartSettings.mqh
+Include/AZ-INVEST/SDK/IndicatorAccess.mqh
+Include/AZ-INVEST/SDK/MedianRenko.mqh
+Include/AZ-INVEST/SDK/MedianRenkoIndicator.mqh
+Include/AZ-INVEST/SDK/Normailze.mqh
+Include/AZ-INVEST/SDK/RSI.mqh
+Include/AZ-INVEST/SDK/RenkoCustomChartSettings.mqh
+Include/AZ-INVEST/SDK/RenkoPatterns.mqh
+Include/AZ-INVEST/SDK/TimeControl.mqh
+Include/AZ-INVEST/SDK/TradeFunctions.mqh
+Include/AZ-INVEST/SDK/TradeManager.mqh
+Include/AZ-INVEST/SDK/TradingChecks.mqh
