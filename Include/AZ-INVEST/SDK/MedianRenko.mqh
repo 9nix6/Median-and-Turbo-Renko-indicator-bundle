@@ -50,6 +50,9 @@
 
 #include <AZ-INVEST/SDK/RenkoCustomChartSettings.mqh>
 
+// How often an indicator on the renko chart looks the renko overlay up on the chart again (see Reload)
+#define RENKO_CHART_LOOKUP_MS    1000
+
 class MedianRenko
 {
    private:
@@ -62,6 +65,9 @@ class MedianRenko
    
       datetime prevBarTime;    
 
+      ulong  lastLookupTime;  // GetTickCount64() of the last chart lookup in Reload(), 0 = none yet
+      double lastRuntimeId;   // runtime id seen by that lookup
+
    public:
       
       MedianRenko();   
@@ -71,7 +77,7 @@ class MedianRenko
       
       int Init();
       void Deinit();
-      bool Reload();
+      bool Reload(bool forceLookup = false);
       void ReleaseHandle();
       
       int  GetHandle() { return medianRenkoHandle; };
@@ -112,6 +118,8 @@ MedianRenko::MedianRenko(void)
    medianRenkoSymbol = _Symbol;
    usedByIndicatorOnRenkoChart = false;
    prevBarTime = 0;
+   lastLookupTime = 0;
+   lastRuntimeId = -1;
 }
 
 MedianRenko::MedianRenko(bool isUsedByIndicatorOnRenkoChart)
@@ -126,6 +134,8 @@ MedianRenko::MedianRenko(bool isUsedByIndicatorOnRenkoChart)
    medianRenkoSymbol = _Symbol;
    usedByIndicatorOnRenkoChart = isUsedByIndicatorOnRenkoChart;
    prevBarTime = 0;
+   lastLookupTime = 0;
+   lastRuntimeId = -1;
 }
 
 MedianRenko::MedianRenko(string symbol)
@@ -140,6 +150,8 @@ MedianRenko::MedianRenko(string symbol)
    medianRenkoSymbol = symbol;
    usedByIndicatorOnRenkoChart = false;
    prevBarTime = 0;
+   lastLookupTime = 0;
+   lastRuntimeId = -1;
 }
 
 MedianRenko::~MedianRenko(void)
@@ -303,10 +315,26 @@ int MedianRenko::Init()
 // Function for reloading the Median Renko indicator if needed
 //
 
-bool MedianRenko::Reload()
+// Finding the overlay on the chart takes synchronous chart calls. Each one waits until the chart has worked through
+// its queue, so doing it on every tick costs far more than the indicators' own calculations. An indicator on the renko
+// chart therefore repeats the lookup once per RENKO_CHART_LOOKUP_MS, and at once when
+//  - the overlay's runtime id changed or can not be read (new settings, handle no longer valid), or
+//  - the caller asks for it (forceLookup: the terminal refreshed the chart's history).
+//
+
+bool MedianRenko::Reload(bool forceLookup)
 {
+   double runtimeId = GetRuntimeId();
+
+   if(usedByIndicatorOnRenkoChart && !forceLookup && !MQLInfoInteger((int)MQL_TESTER) &&
+      lastLookupTime != 0 && (GetTickCount64() - lastLookupTime) < RENKO_CHART_LOOKUP_MS &&
+      medianRenkoHandle != INVALID_HANDLE && runtimeId != -1 && runtimeId == lastRuntimeId)
+   {
+      return false;
+   }
+
    bool actionNeeded = false;
-   int temp = GetIndicatorHandle(); // TODO: further optimization to be done here
+   int temp = GetIndicatorHandle();
    
    if(temp != medianRenkoHandle)
    {
@@ -316,7 +344,10 @@ bool MedianRenko::Reload()
       actionNeeded = true;
    }
    
-   if(medianRenkoSettings.Changed(GetRuntimeId()))
+   lastLookupTime = GetTickCount64();
+   lastRuntimeId = GetRuntimeId();
+
+   if(medianRenkoSettings.Changed(lastRuntimeId))
    {
       actionNeeded = true;      
    }
