@@ -273,8 +273,8 @@ int CalculateMACD(const int rates_total,
         }
       //---set candle color
       ColorBuffer[i]=(CloseBuffer[i]>OpenBuffer[i])?0:1;
-      //---horizontal value line
-      if(PriceLine)
+      //---horizontal value line, at the newest bar
+      if(PriceLine && i==rates_total-1)
          DrawPriceLine(CloseBuffer[i]);
       count++;
      }
@@ -368,8 +368,8 @@ int CalculateStochastic(const int rates_total,
         }
       //---set candle color
       ColorBuffer[i]=(CloseBuffer[i]>OpenBuffer[i])?0:1;
-      //---horizontal value line
-      if(PriceLine)
+      //---horizontal value line, at the newest bar
+      if(PriceLine && i==rates_total-1)
          DrawPriceLine(CloseBuffer[i]);
       count++;
      }
@@ -470,8 +470,8 @@ int CalculateRSI(const int rates_total,
         }
       //---set candle color
       ColorBuffer[i]=(CloseBuffer[i]>OpenBuffer[i])?0:1;
-      //---horizontal value line
-      if(PriceLine)
+      //---horizontal value line, at the newest bar
+      if(PriceLine && i==rates_total-1)
          DrawPriceLine(CloseBuffer[i]);
       count++;
      }
@@ -548,8 +548,8 @@ int CalculateCCI(const int rates_total,
         }
       //---set candle color
       ColorBuffer[i]=(CloseBuffer[i]>OpenBuffer[i])?0:1;
-      //---horizontal value line
-      if(PriceLine)
+      //---horizontal value line, at the newest bar
+      if(PriceLine && i==rates_total-1)
          DrawPriceLine(CloseBuffer[i]);
       count++;
      }
@@ -608,8 +608,8 @@ int CalculateMomentum(const int rates_total,
       CloseBuffer[i]=close[i]*100/closeMomPeriod;
       //---set candle color
       ColorBuffer[i]=(CloseBuffer[i]>OpenBuffer[i])?0:1;
-      //---horizontal value line
-      if(PriceLine)
+      //---horizontal value line, at the newest bar
+      if(PriceLine && i==rates_total-1)
          DrawPriceLine(CloseBuffer[i]);
       count++;
      }
