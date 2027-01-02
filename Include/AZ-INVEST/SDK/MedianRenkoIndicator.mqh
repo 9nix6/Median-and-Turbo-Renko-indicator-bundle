@@ -85,7 +85,7 @@ class MedianRenkoIndicator
    private:
   
       bool  CheckStatus();
-      bool  NeedsReload();
+      bool  NeedsReload(bool forceLookup);
       int   GetOLHC(int start, int count);
       int   GetOLHCForIndicatorCalc(double &o[],double &l[],double &h[],double &c[],datetime &t[],long &tickVolume[],long &realVolume[], double &buyVolume[], double &sellVolume[], double &buySellVolume[], int start, int count);
       int   GetOLHCAndApplPriceForIndicatorCalc(double &o[],double &l[],double &h[],double &c[],datetime &t[],long &tickVolume[],long &realVolume[], double &buyVolume[], double &sellVolume[], double &buySellVolume[], double &price[],ENUM_APPLIED_PRICE applied_price, int start, int count);
@@ -138,9 +138,9 @@ bool MedianRenkoIndicator::CheckStatus(void)
    return true;
 }
 
-bool MedianRenkoIndicator::NeedsReload(void)
+bool MedianRenkoIndicator::NeedsReload(bool forceLookup)
 {
-   if(medianRenko.Reload())
+   if(medianRenko.Reload(forceLookup))
    {
      Print("Chart settings changed - reloading indicator with new settings");
      return true;
@@ -190,7 +190,8 @@ bool MedianRenkoIndicator::OnCalculate(const int _rates_total,const int _prev_ca
       firstRun = false;   
    }
            
-   if(NeedsReload() || !this.dataReady)
+   // _prev_calculated == 0: the terminal refreshed the chart (missed ticks or bars arrived), so check everything again
+   if(NeedsReload(_prev_calculated == 0) || !this.dataReady)
    {
       GetOLHC(0,_rates_total);
       this.prev_calculated = 0;

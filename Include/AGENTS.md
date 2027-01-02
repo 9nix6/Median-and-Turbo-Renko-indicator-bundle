@@ -72,6 +72,11 @@ Consequences a support agent needs:
   the indicator bumps it whenever it reinitialises) via
   `CCustomChartSettingsBase::Changed()`, and also re-resolves the `iCustom` handle. If a
   customer says "changes don't take effect", look here.
+- **An indicator on the renko chart looks the overlay up once per second, not on every tick**
+  (`RENKO_CHART_LOOKUP_MS`): the lookup uses synchronous chart calls that wait for the chart's
+  queue. It is repeated at once when the runtime id changed or can not be read, and when the
+  terminal refreshed the chart (`prev_calculated == 0`). So a removed or replaced overlay can be
+  noticed up to a second late. EAs and the Strategy Tester still look it up on every call.
 
 ## Resync / reload state machine (bars wrong after reconnect, timeframe change, history fill)
 
