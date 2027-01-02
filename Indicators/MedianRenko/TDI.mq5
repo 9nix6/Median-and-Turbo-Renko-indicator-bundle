@@ -194,13 +194,8 @@ int OnCalculate(const int        rates_total,
    if (i > rates_total - MaxPeriod - 1) i = rates_total - MaxPeriod - 1;
  
    // Calculate MAs of RSI.
-   while (i >= 0)
-   {
-      MaBuf[i] = iMAOnArray(RSIBuf, 0, RSI_Price_Line, 0, RSI_Price_Type, i);
-      MbBuf[i] = iMAOnArray(RSIBuf, 0, Trade_Signal_Line, 0, Trade_Signal_Type, i);
-   	
-   	i--;
-   }
+   MAOnArray(RSIBuf, MaBuf, RSI_Price_Line, RSI_Price_Type, i);
+   MAOnArray(RSIBuf, MbBuf, Trade_Signal_Line, Trade_Signal_Type, i);
    
    if ((MbBuf[0] > MdZone[0]) && (MbBuf[1] <= MdZone[1]) && (AlertPlayed != customChartIndicator.Time[0]))
    {
@@ -247,25 +242,31 @@ double Variance(double& Data[], int Per)
 
 //+------------------------------------------------------------------+
 //| Based on http://www.mql5.com/en/articles/81                      |
-//| Simplified SMA calculation.			                              |
+//| Writes the moving average of Array to Result[From] ... Result[0].|
+//| Both arrays are series. Each series is calculated once per call, |
+//| not once per bar.                                                |
 //+------------------------------------------------------------------+
-double iMAOnArray(double &Array[], int total, int iMAPeriod, int ma_shift, ENUM_MA_METHOD ma_method, int Shift)
+void MAOnArray(const double &Array[], double &Result[], const int iMAPeriod, const ENUM_MA_METHOD ma_method, const int From)
 {
+	// Simplified SMA.
+	if (ma_method == MODE_SMA)
+	{
+		for (int shift = From; shift >= 0; shift--)
+		{
+			double sum = 0;
+			for (int i = shift; i < shift + iMAPeriod; i++)
+				sum += Array[i] / iMAPeriod;
+			Result[shift] = sum;
+		}
+		return;
+	}
+
 	double buf[];
-	if ((total > 0) && (total <= iMAPeriod)) return(0);
-	if (total == 0) total = ArraySize(Array);
-	if (ArrayResize(buf, total) < 0) return(0);
+	int total = ArraySize(Array);
+	if (ArrayResize(buf, total) < 0) return;
 	
 	switch(ma_method)
 	{
-		// Simplified SMA. No longer works with ma_shift parameter.
-		case MODE_SMA:
-		{
-			double sum = 0;
-			for (int i = Shift; i < Shift + iMAPeriod; i++)
-				sum += Array[i] / iMAPeriod;
-			return(sum);
-		}
 		case MODE_EMA:
 		{
 			double pr = 2.0 / (iMAPeriod + 1);
@@ -276,7 +277,7 @@ double iMAOnArray(double &Array[], int total, int iMAPeriod, int ma_shift, ENUM_
 				buf[pos] = Array[pos] * pr + buf[pos + 1] * (1 - pr);
 				pos--;
 			}
-			return(buf[Shift + ma_shift]);
+			break;
 		}
 		case MODE_SMMA:
 		{
@@ -297,7 +298,7 @@ double iMAOnArray(double &Array[], int total, int iMAPeriod, int ma_shift, ENUM_
 				buf[pos] = sum / iMAPeriod;
 				pos--;
 			}
-			return(buf[Shift + ma_shift]);
+			break;
 		}
 		case MODE_LWMA:
 		{
@@ -324,11 +325,12 @@ double iMAOnArray(double &Array[], int total, int iMAPeriod, int ma_shift, ENUM_
 				lsum -= Array[i];
 				lsum += price;
 			}
-			return(buf[Shift + ma_shift]);
+			break;
 		}
-		default: return(0);
 	}
-	return(0);
+
+	for (int shift = From; shift >= 0; shift--)
+		Result[shift] = buf[shift];
 }
 
 // For alerts.
